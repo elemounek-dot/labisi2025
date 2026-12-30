@@ -1,5 +1,5 @@
 # Premier lancement du pipeline CI
-name: CI Docker Débutant
+name:TP1 - Integration Continue 
 
 on:
   push:
