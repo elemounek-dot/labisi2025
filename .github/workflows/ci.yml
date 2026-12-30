@@ -1,5 +1,4 @@
-# Premier lancement du pipeline CI
-name:TP1 - Integration Continue 
+name: TP1 - Integration Continue
 
 on:
   push:
@@ -11,11 +10,31 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Récupération du code
-        uses: actions/checkout@v4
+      - name: Initialisation
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
 
-      - name: Vérifier les fichiers
+      - name: Recuperation du code
+        uses: actions/checkout@v6
+
+      - name: Verification des fichiers
         run: ls -la
 
-      - name: Construire l’image Docker
+      - name: Build Docker
         run: docker build -t devops-ci-demo .
+
+      - name: Build application
+        run: node build.mjs
+
+      - name: Tests automatiques
+        run: node --test tests/calcul.test.mjs
+
+      - name: Packaging
+        run: tar -czf application.tar.gz dist/
+
+      - name: Publication du package
+        uses: actions/upload-artifact@v4
+        with:
+          name: application
+          path: application.tar.gz
